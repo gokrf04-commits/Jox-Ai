@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-neon-cyan: #00E5FF;
+  --color-studio-black: #030303;
+  --color-studio-dark: #05050A;
+  --color-gold-pro: #FFB300;
+  --color-fire-orange: #FF4500;
+  --color-fire-red: #FF3B30;
+  --color-fire-yellow: #FFCC00;
+}
+
+@layer base {
+  body {
+    @apply bg-studio-black text-gray-100 min-h-screen select-none;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .studio-panel {
+    @apply bg-neutral-900/60 backdrop-blur-[24px] border border-white/10 rounded-xl transition-all duration-300;
+  }
+
+  .label-premium {
+    @apply text-[9px] sm:text-[10px] font-bold text-white/40 uppercase tracking-[1.5px];
+  }
+
+  .btn-choice {
+    @apply h-[40px] flex items-center justify-center font-medium rounded-lg transition-all duration-300 border border-white/5 bg-white/[0.02] relative overflow-hidden text-xs sm:text-sm;
+  }
+
+  .btn-active {
+    @apply bg-[var(--accent-color)]! text-black! border-transparent! font-bold!;
+    box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.4);
+  }
+
+  .animated-logo {
+    background: linear-gradient(135deg, #fff 0%, var(--accent-color) 50%, #b163ff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  .waveform-bar {
+    @apply w-[2px] bg-[var(--accent-color)] rounded-[1px];
+    animation: bounce-wave 0.8s ease-in-out infinite alternate;
+  }
+
+  .engine-start {
+    @apply relative bg-linear-to-br from-neutral-100 to-neutral-300 text-black font-semibold rounded-xl hover:from-white hover:to-neutral-200 transition-all duration-300 cursor-pointer;
+  }
+
+  .fire-button {
+    @apply relative bg-neutral-800 hover:bg-neutral-700 text-white transition-all duration-200 border border-white/10 rounded-lg cursor-pointer;
+  }
+
+  .fire-button::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg opacity-0 hover:opacity-10 transition-opacity bg-white pointer-events-none;
+  }
+}
+
+@keyframes shine {
+  to { background-position: 300% center; }
+}
+
+@keyframes bounce-wave {
+  0% { height: 4px; opacity: 0.3; }
+  100% { height: 28px; opacity: 1; }
+}
+
+@keyframes fire-bg-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes fire-flicker {
+  0% { opacity: 0.5; transform: translateX(-50%) scale(0.9); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+/* Custom Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Layout */
+.studio-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr 380px;
+  height: calc(100vh - 120px);
+  gap: 25px;
+  padding: 0 25px 25px 25px;
+}
+
+@media (max-width: 1280px) {
+  .studio-layout { grid-template-columns: 320px 1fr 320px; }
+}
+
+@media (max-width: 1024px) {
+  .studio-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+  }
+}
+
+/* Animated Background */
+.plasma-canvas {
+  @apply fixed inset-0 -z-10;
+  background: radial-gradient(circle at 50% 50%, #06060c, #010101);
+}
+.wave {
+  @apply absolute w-[150%] h-[150%] -top-1/4 -left-1/4 opacity-[0.16] blur-[140px];
+  background: radial-gradient(circle, var(--accent-color) 0%, transparent 60%);
+  animation: rotate-wave 20s linear infinite;
+}
+.wave-2 {
+  background: radial-gradient(circle, #BF5AF2 0%, transparent 60%);
+  animation: rotate-wave 25s linear infinite reverse;
+  @apply opacity-[0.12];
+}
+
+@keyframes rotate-wave {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.15); }
+}
